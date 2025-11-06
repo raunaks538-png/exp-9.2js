@@ -1,0 +1,37 @@
+// Simple automation script to simulate testing + deployment
+// Run using: node test-deploy.js
+
+const { execSync } = require("child_process");
+
+function run(command, message) {
+  console.log(`\n🔹 ${message}...`);
+  try {
+    const output = execSync(command, { stdio: "inherit" });
+    console.log("✅ Done!");
+    return output;
+  } catch (err) {
+    console.error("❌ Failed:", err.message);
+    process.exit(1);
+  }
+}
+
+function main() {
+  console.log("🚀 Starting CI/CD automation process...");
+
+  // Step 1: Install dependencies
+  run("npm ci", "Installing dependencies");
+
+  // Step 2: Run tests
+  run("npm test -- --watchAll=false", "Running automated tests");
+
+  // Step 3: Build project
+  run("npm run build", "Building production build");
+
+  // Step 4: Simulate deployment
+  console.log("\n🌐 Deploying build to production...");
+  setTimeout(() => {
+    console.log("✅ Deployment complete! App is live.");
+  }, 2000);
+}
+
+main();
